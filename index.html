@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NetMax Fibra: 1000 mega em Siqueira Campos</title>
-<meta name="description" content="Internet fibra de 1000 mega com TV, livros e notícias inclusos por R$ 114,90 por mês em Siqueira Campos, PR.">
+<title>NetMax Fibra: internet, TV e livros em Siqueira Campos</title>
+<meta name="description" content="Internet fibra de até 1000 mega em Siqueira Campos, PR, com TV, livros e notícias no mesmo plano.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0d0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0b'/%3E%3Cpath d='M7 6h7l3 6 6-6h5L19 16l5 10h-7l-3-6-6 6H3l10-10z' fill='%23fdc800'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<p class="previa">Prévia para avaliação. Não é o site oficial da NetMax.</p>
+<p class="previa">Prévia para avaliação, com ofertas e preços de exemplo. Não é o site oficial da NetMax.</p>
 
 <header class="topo">
   <div class="faixa topo-in">
-    <a class="marca" href="#inicio"><img src="assets/logo.svg" alt="NetMax Tecnologia" width="156" height="36"></a>
+    <a class="marca" href="#inicio"><img src="assets/logo.svg" alt="NetMax Tecnologia, página inicial" width="156" height="36"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">
-      <a href="#incluso">O que vem no plano</a>
-      <a href="#monitor">Monitor de ping</a>
-      <a href="#sobre">Quem somos</a>
-      <a href="#assinar">Assinar</a>
+      <a href="#planos">Planos</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#tv">NetMax TV</a>
+      <a href="#empresas">Empresas</a>
+      <a href="ping.html">Monitor de ping</a>
       <a class="central" href="https://portal.netmax.net.br/">Central do assinante</a>
     </nav>
   </div>
@@ -33,73 +34,138 @@
 <section class="hero" id="inicio">
   <div class="faixa hero-in">
     <div class="oferta">
-      <h1><span class="mil">1000</span> <span class="mega">mega de fibra em Siqueira&nbsp;Campos</span></h1>
-      <p class="preco"><strong>R$&nbsp;114,90</strong> por mês, com TV, livros e notícias já no plano.</p>
+      <h1><span class="mil" id="h-mega">1000</span> <span class="mega">mega de fibra em Siqueira&nbsp;Campos</span></h1>
+      <fieldset class="veloc">
+        <legend>Escolha a velocidade</legend>
+        <label><input type="radio" name="v" value="500" data-preco="89,90" data-nome="Essencial" data-diz="com Wi-Fi e instalação inclusos."><span>500</span></label>
+        <label><input type="radio" name="v" value="700" data-preco="99,90" data-nome="Família" data-diz="com Wi-Fi, livros e notícias."><span>700</span></label>
+        <label><input type="radio" name="v" value="1000" data-preco="114,90" data-nome="Completo" data-diz="com TV, livros e notícias já no plano." checked><span>1000</span></label>
+      </fieldset>
+      <p class="preco" aria-live="polite"><strong>R$&nbsp;<span id="h-preco">114,90</span></strong> por mês, <span id="h-diz">com TV, livros e notícias já no plano.</span></p>
       <div class="acoes">
-        <a class="btn escuro" data-wa="Olá! Quero assinar o plano de 1000 mega da NetMax.">Assinar pelo WhatsApp</a>
-        <a class="btn linha" href="#incluso">Ver o que vem no plano</a>
+        <a class="btn escuro" id="h-assinar" href="#assinar" data-plano="Completo 1000 mega">Quero 1000 mega</a>
+        <a class="btn linha" href="#planos">Comparar planos</a>
       </div>
     </div>
-    <a class="agora" href="#monitor" aria-label="Seu ping agora. Abrir o monitor de ping">
-      <span class="agora-t">Seu ping agora</span>
-      <span class="agora-n"><b id="hero-ms">--</b> ms</span>
-      <svg id="hero-linha" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <span class="agora-p" id="hero-info">Medindo a sua conexão até a Cloudflare</span>
-    </a>
+    <div class="fibra">
+      <canvas id="fibra" aria-hidden="true"></canvas>
+      <p class="baixa">Um jogo de 100&nbsp;GB baixa em cerca de <b><span id="h-min">13</span>&nbsp;minutos</b></p>
+    </div>
   </div>
 </section>
 
-<section class="incluso" id="incluso">
+<nav class="atalhos" aria-label="Já sou cliente">
   <div class="faixa">
-    <h2>Um plano só, com tudo dentro</h2>
-    <div class="tv">
-      <div>
-        <h3>NetMax TV</h3>
-        <p>Mais de 100 canais ao vivo pela internet, sem antena e sem ponto de TV. Funciona no celular, no computador, no tablet e na televisão.</p>
-        <a class="btn claro" href="https://tv.lcainfo.com.br/login">Entrar na NetMax TV</a>
-      </div>
-      <ul aria-label="Tipos de canal">
-        <li>Esportes</li><li>Filmes</li><li>Séries</li><li>Jornais</li><li>Infantil</li><li>Música</li><li>Documentários</li><li>Gastronomia</li><li>Religioso</li><li>Variedades</li>
-      </ul>
+    <p>Já é cliente?</p>
+    <a href="https://portal.netmax.net.br/">2ª via da fatura</a>
+    <a data-wa="Olá! Sou cliente e preciso de suporte técnico.">Suporte técnico</a>
+    <a data-wa="Olá! Sou cliente e quero mudar minha internet de endereço.">Mudar de endereço</a>
+    <a href="ping.html">Testar meu ping</a>
+  </div>
+</nav>
+
+<section class="planos" id="planos">
+  <div class="faixa">
+    <h2>Escolha o tamanho da sua internet</h2>
+    <div class="grade-planos">
+      <article class="plano ">
+        <p class="p-nome">Essencial</p>
+        <h3><b>500</b> mega</h3>
+        <p class="p-para">Para quem mora só ou em casal.</p>
+        <ul><li>Wi-Fi incluso</li><li>Instalação grátis</li></ul>
+        <p class="p-preco"><span>R$</span> <b>89</b><span>,90/mês</span><small>Preço de exemplo</small></p>
+        <a class="btn escuro" href="#assinar" data-plano="Essencial 500 mega">Quero este plano</a>
+      </article>
+      <article class="plano ">
+        <p class="p-nome">Família</p>
+        <h3><b>700</b> mega</h3>
+        <p class="p-para">Para a casa com muita gente conectada.</p>
+        <ul><li>Wi-Fi incluso</li><li>Instalação grátis</li><li>Estante Digital</li><li>JornalZ</li></ul>
+        <p class="p-preco"><span>R$</span> <b>99</b><span>,90/mês</span><small>Preço de exemplo</small></p>
+        <a class="btn escuro" href="#assinar" data-plano="Família 700 mega">Quero este plano</a>
+      </article>
+      <article class="plano destaque">
+        <p class="p-nome">Completo<span>Recomendado</span></p>
+        <h3><b>1000</b> mega</h3>
+        <p class="p-para">Internet, TV, livros e notícias em uma conta só.</p>
+        <ul><li>Wi-Fi incluso</li><li>NetMax TV, mais de 100 canais</li><li>Estante Digital</li><li>JornalZ</li><li>News Periódicos</li></ul>
+        <p class="p-preco"><span>R$</span> <b>114</b><span>,90/mês</span><small>Preço atual da NetMax</small></p>
+        <a class="btn claro" href="#assinar" data-plano="Completo 1000 mega">Quero este plano</a>
+      </article>
+      <article class="plano ">
+        <p class="p-nome">Gamer</p>
+        <h3><b>1000</b> mega</h3>
+        <p class="p-para">Para quem joga e não aceita travar.</p>
+        <ul><li>Tudo do plano Completo</li><li>Um ponto com cabo de rede</li><li>Roteador Wi-Fi 6</li><li>Suporte com prioridade</li></ul>
+        <p class="p-preco"><span>R$</span> <b>139</b><span>,90/mês</span><small>Preço de exemplo</small></p>
+        <a class="btn escuro" href="#assinar" data-plano="Gamer 1000 mega">Quero este plano</a>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="ofertas" id="ofertas">
+  <div class="faixa">
+    <h2>Ofertas de verão</h2>
+    <div class="of-lista">
+      <a class="of" href="#assinar" data-plano="Completo 1000 mega"><b>R$&nbsp;49,90</b><span><strong>no primeiro mês do plano Completo</strong>Para novas assinaturas. Do segundo mês em diante, R$&nbsp;114,90.</span></a>
+      <a class="of" data-wa="Olá! Quero trocar de provedor e vir para a NetMax."><b>R$&nbsp;0</b><span><strong>de instalação para quem troca de provedor</strong>Mostre a última conta e a gente cuida do resto.</span></a>
+      <a class="of" data-wa="Olá! Quero indicar um amigo para a NetMax."><b>1&nbsp;mês</b><span><strong>grátis para cada amigo que assinar</strong>Sem limite de indicações.</span></a>
+    </div>
+    <p class="aviso">Ofertas de exemplo, criadas para esta prévia.</p>
+  </div>
+</section>
+
+<section class="tv" id="tv">
+  <div class="faixa">
+    <div class="tv-topo">
+      <h2>Mais de 100 canais, sem antena</h2>
+      <p>A NetMax TV chega pela internet e funciona na televisão, no celular, no computador e no tablet. Já vem no plano Completo.</p>
+    </div>
+    <div class="tv-in">
+      <div class="tela" aria-live="polite"><p id="tv-nome">Esportes</p><p id="tv-diz">Futebol, vôlei, basquete e lutas ao vivo.</p></div>
+      <div class="controle" role="group" aria-label="Tipos de canal"><button data-diz="Futebol, vôlei, basquete e lutas ao vivo." aria-pressed="true">Esportes</button><button data-diz="Os grandes sucessos, a qualquer hora." aria-pressed="false">Filmes</button><button data-diz="Para maratonar no fim de semana." aria-pressed="false">Séries</button><button data-diz="Notícias ao vivo, 24 horas." aria-pressed="false">Jornais</button><button data-diz="Desenhos e programas para as crianças." aria-pressed="false">Infantil</button><button data-diz="Clipes e shows." aria-pressed="false">Música</button><button data-diz="Natureza, ciência e história." aria-pressed="false">Documentários</button><button data-diz="Receitas e culinária." aria-pressed="false">Gastronomia</button><button data-diz="Programação para toda a família." aria-pressed="false">Religioso</button><button data-diz="Entretenimento para todos os gostos." aria-pressed="false">Variedades</button></div>
+    </div>
+    <a class="btn claro" href="https://tv.lcainfo.com.br/login">Entrar na NetMax TV</a>
+  </div>
+</section>
+
+<section class="extras" id="incluso">
+  <div class="faixa">
+    <h2>Para ler, estudar e se informar</h2>
     <ul class="itens">
       <li><h3>Estante Digital</h3><p>Mais de 10 mil e-books para ler no celular, no tablet ou no computador.</p><a href="https://netmax.estante.app/login">Abrir a estante</a></li>
       <li><h3>JornalZ</h3><p>As principais notícias do Brasil e do mundo, de mais de 50 fontes, sem anúncios.</p><a href="https://netmaxscm.com.br/pages/jornalz.html">Conhecer o JornalZ</a></li>
       <li><h3>News Periódicos</h3><p>Mais de 10 mil artigos acadêmicos para a escola, a faculdade e o trabalho.</p><a href="https://netmaxscm.com.br/pages/news_periodicos.html">Conhecer o News</a></li>
     </ul>
-    <p class="soma"><span>Internet de 1000 mega e todos os itens acima</span> <strong>R$&nbsp;114,90/mês</strong></p>
   </div>
 </section>
 
-<section class="monitor" id="monitor">
-  <div class="faixa">
-    <h2>Monitor de ping</h2>
-    <p class="lead">Ping é o tempo que a internet leva para ir e voltar. Quanto menor, melhor para jogos, chamadas de vídeo e transmissões.</p>
-    <div class="abas" role="tablist" aria-label="Origem da medição">
-      <button role="tab" id="aba-voce" aria-controls="painel" aria-selected="true" data-fonte="voce">Sua conexão</button>
-      <button role="tab" id="aba-rede" aria-controls="painel" aria-selected="false" tabindex="-1" data-fonte="rede">Rede NetMax (exemplo)</button>
+<section class="chamada" id="chamada">
+  <div class="faixa chamada-in">
+    <div>
+      <h2>Travou? Veja o seu ping ao vivo</h2>
+      <p>O monitor mostra se a sua conexão está boa para jogar, assistir e fazer chamada de vídeo. É aberto a todos, cliente ou não.</p>
+      <a class="btn claro" href="ping.html">Abrir o monitor de ping</a>
     </div>
-    <div id="painel" role="tabpanel" aria-labelledby="aba-voce">
-      <p class="origem" id="origem"></p>
-      <div class="mon-grade">
-        <div class="quadro">
-          <div class="quadro-topo">
-            <h3 id="g-nome"></h3>
-            <button class="pausa" id="pausa">Pausar</button>
-          </div>
-          <dl class="nums">
-            <div class="n-ping"><dt>Ping</dt><dd><b id="n-ping">--</b> ms</dd></div>
-            <div><dt>Variação</dt><dd><b id="n-var">--</b> ms</dd></div>
-            <div><dt>Falhas</dt><dd><b id="n-perda">--</b> %</dd></div>
-          </dl>
-          <div class="grafico" id="grafico" tabindex="0" role="img" aria-label="Gráfico das últimas medições"><svg></svg><div class="dica" hidden></div></div>
-          <p class="eixo"><span>mais antigas</span><span>agora</span></p>
-        </div>
-        <div class="destinos" id="destinos" aria-label="Destinos"></div>
-      </div>
-      <p class="nota" id="nota"></p>
-    </div>
+    <div class="agora"><p>Seu ping agora</p><p class="agora-n"><b id="t-ms">--</b> ms</p><svg id="t-linha" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true"></svg></div>
   </div>
+</section>
+
+<section class="empresas" id="empresas">
+  <div class="faixa emp-in">
+    <div>
+      <h2>Para a sua empresa não parar</h2>
+      <p>Do comércio do centro à indústria, montamos a conexão conforme o que a empresa precisa.</p>
+      <a class="btn escuro" data-wa="Olá! Quero uma proposta de internet para a minha empresa.">Pedir uma proposta</a>
+    </div>
+    <dl>
+      <div><dt>Fibra Empresa</dt><dd>1000 mega com IP fixo e suporte com prioridade. A partir de R$&nbsp;199,90 por mês.</dd></div>
+      <div><dt>Link dedicado</dt><dd>Velocidade garantida para subir e baixar, com acompanhamento da rede. Sob consulta.</dd></div>
+      <div><dt>Wi-Fi para clientes</dt><dd>Rede separada para quem visita a loja, o hotel ou o restaurante. Sob consulta.</dd></div>
+    </dl>
+  </div>
+  <p class="faixa aviso">Serviços e preços de exemplo.</p>
 </section>
 
 <section class="sobre" id="sobre">
@@ -108,7 +174,18 @@
     <div>
       <p class="grande">A NetMax nasceu em Siqueira Campos, de um sonho dos irmãos Juliano, Julio Cesar e Isaac Vilas Boas.</p>
       <p>Eles acompanham as instalações de perto, visitam clientes e conhecem cada bairro. A equipe técnica é própria e trata a sua casa com o mesmo cuidado que teria com a dela.</p>
-      <p>Os equipamentos são renovados com frequência, para o sinal chegar forte e estável em todos os cômodos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <div class="faixa sobre-in">
+    <h2>Dúvidas comuns</h2>
+    <div>
+      <details><summary>A NetMax TV precisa de antena ou aparelho?</summary><p>Não. Os canais chegam pela internet. Você assiste pela Smart TV, por um Chromecast, pelo celular, pelo tablet ou pelo computador.</p></details>
+      <details><summary>Como tiro a 2ª via da fatura?</summary><p>Entre na <a href="https://portal.netmax.net.br/">Central do assinante</a> ou peça pelo <a data-wa="Olá! Preciso da 2ª via da minha fatura.">WhatsApp</a>.</p></details>
+      <details><summary>Por que o teste no Wi-Fi mostra menos que o meu plano?</summary><p>Paredes, distância do roteador e o próprio aparelho reduzem a velocidade do Wi-Fi. Para medir o plano de verdade, use um computador ligado no roteador com cabo de rede.</p></details>
+      <details><summary>O que é ping?</summary><p>É o tempo que um pedido leva para ir até o servidor e voltar. Quanto menor, mais rápida é a resposta em jogos e chamadas de vídeo. <a href="ping.html">Veja o seu no monitor</a>.</p></details>
     </div>
   </div>
 </section>
@@ -121,6 +198,7 @@
       <p>Se preferir, ligue para <a href="tel:+5543999149922">(43) 99914-9922</a>.</p>
     </div>
     <form id="form">
+      <label>Plano<select name="plano"><option>Essencial 500 mega</option><option>Família 700 mega</option><option selected>Completo 1000 mega</option><option>Gamer 1000 mega</option></select></label>
       <label>Seu nome<input name="nome" autocomplete="name" required></label>
       <label>Rua e número<input name="rua" autocomplete="street-address" required></label>
       <label>Bairro<input name="bairro" required></label>
@@ -132,18 +210,25 @@
 
 <footer>
   <div class="faixa pe">
-    <img src="assets/logo.svg" alt="NetMax Tecnologia" width="156" height="36" loading="lazy">
-    <address>Rua Rio Grande do Sul, 1460<br>Bairro Santuário, Siqueira Campos, PR<br>CNPJ 53.458.225/0001-52</address>
+    <div>
+      <img src="assets/logo.svg" alt="NetMax Tecnologia" width="156" height="36" loading="lazy">
+      <address>Rua Rio Grande do Sul, 1460<br>Bairro Santuário, Siqueira Campos, PR<br><a href="tel:+5543999149922">(43) 99914-9922</a></address>
+    </div>
     <ul>
-      <li><a data-wa="Olá! Preciso falar com a NetMax.">WhatsApp</a></li>
-      <li><a href="https://instagram.com/netmaxscm">Instagram</a></li>
-      <li><a href="https://facebook.com/netmax.siq">Facebook</a></li>
-      <li><a href="https://portal.netmax.net.br/">Central do assinante</a></li>
+      <li><a href="#planos">Planos</a></li><li><a href="#ofertas">Ofertas</a></li><li><a href="#tv">NetMax TV</a></li><li><a href="#empresas">Para empresas</a></li>
     </ul>
+    <ul>
+      <li><a href="https://portal.netmax.net.br/">Central do assinante</a></li><li><a href="ping.html">Monitor de ping</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#sobre">Quem somos</a></li>
+    </ul>
+    <ul>
+      <li><a data-wa="Olá! Preciso falar com a NetMax.">WhatsApp</a></li><li><a href="https://instagram.com/netmaxscm">Instagram</a></li><li><a href="https://facebook.com/netmax.siq">Facebook</a></li>
+    </ul>
+    <p class="cnpj">CNPJ 53.458.225/0001-52. Nesta prévia, o plano de 1000 mega por R$&nbsp;114,90, a TV, os livros e as notícias vêm do site atual. Os outros planos, as ofertas, o Wi-Fi incluso e os serviços para empresas são exemplos.</p>
   </div>
 </footer>
-
-<div class="barra"><a href="https://portal.netmax.net.br/">Central</a><a class="cheio" data-wa="Olá! Quero assinar o plano de 1000 mega da NetMax.">Assinar no WhatsApp</a></div>
-<script src="app.js"></script>
+<div class="barra"><a href="https://portal.netmax.net.br/">Central</a><a class="cheio" data-wa="Olá! Quero assinar a internet da NetMax.">Assinar no WhatsApp</a></div>
+<script src="comum.js?v=2"></script>
+<script src="medidor.js?v=2"></script>
+<script src="inicio.js?v=2"></script>
 </body>
 </html>

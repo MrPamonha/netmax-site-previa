@@ -2,7 +2,16 @@
 
 Prévia estática para avaliação. O site oficial continua em netmaxscm.com.br.
 
-- `index.html`, `style.css`, `app.js`: a página inteira, sem etapa de build.
-- Monitor, aba "Sua conexão": medição real, por HTTPS, feita no navegador do visitante.
-- Monitor, aba "Rede NetMax": números **simulados** (`simular()` em `app.js`). Para usar dados reais, trocar por uma leitura de um JSON gerado a partir do Zabbix.
-- Para virar o site oficial: tirar a faixa de prévia e a tag `robots` do `index.html`.
+- `index.html` e `inicio.js`: página inicial.
+- `ping.html` e `ping.js`: monitor de ping, em página própria.
+- `medidor.js`: medição usada nas duas páginas. `comum.js`: menu e links do WhatsApp.
+- O Pages publica a branch `gh-pages`. Ao mudar algo na `main`, envie também para ela: `git push origin main:gh-pages`.
+
+## O que é exemplo
+
+- Os planos Essencial, Família e Gamer, as ofertas, o Wi-Fi incluso, a instalação grátis e os serviços para empresas são fictícios.
+- No monitor, a aba "Sua conexão" mede de verdade, por HTTPS. A aba "Rede NetMax" usa números simulados (`simular()` em `ping.js`); para dados reais, ler um JSON gerado a partir do Zabbix.
+
+## Para virar o site oficial
+
+Trocar os textos de exemplo e tirar a faixa de prévia e a tag `robots` das duas páginas.

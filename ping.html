@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monitor de ping da NetMax</title>
+<meta name="description" content="Veja ao vivo o ping da sua conexão até jogos, vídeos e sites.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0b'/%3E%3Cpath d='M7 6h7l3 6 6-6h5L19 16l5 10h-7l-3-6-6 6H3l10-10z' fill='%23fdc800'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<p class="previa">Prévia para avaliação, com ofertas e preços de exemplo. Não é o site oficial da NetMax.</p>
+
+<header class="topo">
+  <div class="faixa topo-in">
+    <a class="marca" href="index.html"><img src="assets/logo.svg" alt="NetMax Tecnologia, página inicial" width="156" height="36"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="index.html#planos">Planos</a>
+      <a href="index.html#ofertas">Ofertas</a>
+      <a href="index.html#tv">NetMax TV</a>
+      <a href="index.html#empresas">Empresas</a>
+      <a href="ping.html" aria-current="page">Monitor de ping</a>
+      <a class="central" href="https://portal.netmax.net.br/">Central do assinante</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="monitor">
+  <div class="faixa">
+    <div class="m-topo">
+      <h1>Monitor de ping</h1>
+      <div class="m-acoes">
+        <button class="fio" id="pausa">Pausar</button>
+        <button class="fio" id="cheia">Tela cheia</button>
+      </div>
+    </div>
+    <div class="abas" role="tablist" aria-label="Origem da medição">
+      <button role="tab" id="aba-voce" aria-controls="painel" aria-selected="true" data-fonte="voce">Sua conexão</button>
+      <button role="tab" id="aba-rede" aria-controls="painel" aria-selected="false" tabindex="-1" data-fonte="rede">Rede NetMax (exemplo)</button>
+    </div>
+
+    <div id="painel" role="tabpanel" aria-labelledby="aba-voce">
+      <p class="origem" id="origem"></p>
+      <section class="veredito" aria-label="Resumo">
+        <p id="frase" aria-live="polite">Medindo a sua conexão</p>
+        <ul id="usos"></ul>
+      </section>
+
+      <div class="mon-grade">
+        <section class="quadro">
+          <h2 id="g-nome"></h2>
+          <dl class="nums">
+            <div class="n-ping"><dt>Ping</dt><dd><b id="n-ping">--</b> ms</dd></div>
+            <div><dt>Menor</dt><dd><b id="n-min">--</b> ms</dd></div>
+            <div><dt>Maior</dt><dd><b id="n-max">--</b> ms</dd></div>
+            <div><dt>Variação</dt><dd><b id="n-var">--</b> ms</dd></div>
+            <div><dt>Falhas</dt><dd><b id="n-perda">--</b> %</dd></div>
+          </dl>
+          <div class="grafico" id="grafico" tabindex="0" role="img"><svg></svg><div class="dica" hidden></div></div>
+          <p class="eixo"><span>2 minutos atrás</span><span>agora</span></p>
+        </section>
+        <section class="destinos" id="destinos" aria-label="Destinos"></section>
+      </div>
+
+      <div class="m-base">
+        <section><h2>Sua rede</h2><dl class="rede" id="rede"></dl></section>
+        <section><h2>O que aconteceu</h2><ol class="log" id="log"><li>Nenhuma falha ou pico até agora.</li></ol></section>
+        <section><h2>Precisa de ajuda?</h2><p>Mande estes números para o suporte. A mensagem abre pronta no WhatsApp e você confere antes de enviar.</p><div class="m-acoes"><a class="btn claro" id="enviar" target="_blank" rel="noopener">Enviar ao suporte</a><button class="fio" id="copiar">Copiar resultado</button></div></section>
+      </div>
+      <p class="nota" id="nota"></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="faixa pe">
+    <div>
+      <img src="assets/logo.svg" alt="NetMax Tecnologia" width="156" height="36" loading="lazy">
+      <address>Rua Rio Grande do Sul, 1460<br>Bairro Santuário, Siqueira Campos, PR<br><a href="tel:+5543999149922">(43) 99914-9922</a></address>
+    </div>
+    <ul>
+      <li><a href="index.html#planos">Planos</a></li><li><a href="index.html#ofertas">Ofertas</a></li><li><a href="index.html#tv">NetMax TV</a></li><li><a href="index.html#empresas">Para empresas</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://portal.netmax.net.br/">Central do assinante</a></li><li><a href="ping.html">Monitor de ping</a></li><li><a href="index.html#duvidas">Dúvidas</a></li><li><a href="index.html#sobre">Quem somos</a></li>
+    </ul>
+    <ul>
+      <li><a data-wa="Olá! Preciso falar com a NetMax.">WhatsApp</a></li><li><a href="https://instagram.com/netmaxscm">Instagram</a></li><li><a href="https://facebook.com/netmax.siq">Facebook</a></li>
+    </ul>
+    <p class="cnpj">CNPJ 53.458.225/0001-52. Nesta prévia, o plano de 1000 mega por R$&nbsp;114,90, a TV, os livros e as notícias vêm do site atual. Os outros planos, as ofertas, o Wi-Fi incluso e os serviços para empresas são exemplos.</p>
+  </div>
+</footer>
+<script src="comum.js?v=2"></script>
+<script src="medidor.js?v=2"></script>
+<script src="ping.js?v=2"></script>
+</body>
+</html>
